@@ -15,7 +15,6 @@
     harper = pkgs.callPackage ../Programs/masrkai-built/harper.nix {};
 
     mrkc = pkgs.callPackage ../Programs/masrkai-built/mrkc.nix {};
-
   };
 in {
   programs.iotop = {
@@ -118,15 +117,19 @@ in {
     # kooha
     # blender
     # davinci-resolve
+
+    #-> Office
     thunderbird-bin
     libreoffice-qt6-still
     hunspell
     hunspellDicts.en_US
 
-    #-> PDF
     pdfarranger
     pdfmixtool
+    poppler-utils
 
+    img2pdf
+    #-----------
     mindustry-wayland
 
     #Spell_check
@@ -141,7 +144,5 @@ in {
     customPackages.logisim-evolution
 
     cryptsetup
-
-
   ];
 }
