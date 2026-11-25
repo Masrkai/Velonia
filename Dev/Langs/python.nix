@@ -81,8 +81,10 @@
 
         #-> AI / ML
         jax
+        optax
         torch
-        gymnasium 
+        torchvision
+        gymnasium
 
         mcp
         litellm
@@ -91,8 +93,8 @@
         sqlite-vec
         pymupdf
 
-moviepy
-pygame
+        moviepy
+        pygame
         #-> CLI / TUI
         terminaltables
 

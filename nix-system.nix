@@ -169,8 +169,8 @@
             jax = py-prev.jax.override {cudaSupport = false;};
 
             torch = py-prev.torch.override {cudaSupport = false;};
-            torchaudio = py-final.torchaudio.override {cudaSupport = false;};
-            torchvision = py-final.torchvision.override {cudaSupport = false;};
+            torchaudio = py-prev.torchaudio.override {cudaSupport = false;};
+            torchvision = py-prev.torchvision.override;
             gymnasium = py-prev.gymnasium.overridePythonAttrs {doCheck = false;};
           })
         ];
