@@ -10,6 +10,7 @@ Dev/
 │   ├── vscodium.nix    <- settings.json = vscode_config.json (+) registry
 │   ├── vscode_config.json  <- plain JSON, read with builtins.fromJSON
 │   └── ...
+├── Shells/             <- standalone ad-hoc nix-shell expressions
 └── Langs/              <- compilers/runtimes/build tools ONLY
 ```
 

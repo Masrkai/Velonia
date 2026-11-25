@@ -53,11 +53,10 @@ The repository lives at `/etc/nixos/` and is structured so that each concern own
 ├── ID/                      # Hardware detection (DMI → Sec/hardware-detected.nix)
 ├── Networking/              # DNS stack, firewall, hardening, time sync, Warp
 ├── Dev/                     # Languages, LSPs, IDEs, overlays (see Dev/README.md)
-├── Dev/Shells/              # Ad-hoc Julia FHS dev shell
+├── Dev/Shells/              # Ad-hoc Julia/Jupyter/RVC dev shells (see README.md)
 ├── Services/                # Ollama, SearXNG, Syncthing, OBS, gaming, pentest...
 ├── Terminal/                # Bash, Starship, tmux
 ├── Programs/                # Custom packages & Python scripts
-├── Nix-Shells/              # Ad-hoc dev shells
 ├── VMISO/                   # VM & ISO build configurations
 └── Sec/                     # .gitignore'd secrets (see Secrets Management)
 ```
