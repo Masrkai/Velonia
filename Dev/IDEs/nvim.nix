@@ -68,7 +68,8 @@ in {
         hlsearch = true;
         incsearch = true;
 
-        wrap = false;
+        wrap = true;
+        linebreak = true;
         scrolloff = 8;
         splitright = true;
         splitbelow = true;
