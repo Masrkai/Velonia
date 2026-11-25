@@ -32,7 +32,7 @@ The configuration is declarative throughout, everything is expressed in Nix, wit
 11. [Custom Packages & Scripts](#custom-packages--scripts)
 12. [Nix Configuration](#nix-configuration)
 13. [Secrets Management](#secrets-management)
-14. [Design Decisions](#design-decisions)
+14. [Design Decisions (ADRs)](docs/README.md)
 15. [Getting Started](#getting-started)
 
 ---
@@ -53,6 +53,7 @@ The repository lives at `/etc/nixos/` and is structured so that each concern own
 ├── ID/                      # Hardware detection (DMI → Sec/hardware-detected.nix)
 ├── Networking/              # DNS stack, firewall, hardening, time sync, Warp
 ├── Dev/                     # Languages, LSPs, IDEs, overlays (see Dev/README.md)
+├── Dev/Shells/              # Ad-hoc Julia FHS dev shell
 ├── Services/                # Ollama, SearXNG, Syncthing, OBS, gaming, pentest...
 ├── Terminal/                # Bash, Starship, tmux
 ├── Programs/                # Custom packages & Python scripts
@@ -336,27 +337,14 @@ The `Sec/` directory is `.gitignore`d and contains:
 
 ## Design Decisions
 
-Choices that are deliberate rather than defaults — documented here so they don't get "fixed" by accident (or turn into issue threads).
+Architectural choices that are deliberate rather than defaults are documented as [Architectural Decision Records (ADRs)](docs/README.md) rather than inline in this README.
 
-### Channels, not flakes
-
-This configuration is channel-based (`nixos`, `unstable`, `home-manager` — see [Nix Configuration](#nix-configuration)). Flakes are great, but channels keep the workflow simple on a multi-machine daily-driver setup: one `update` function, no lockfile churn, no flake registry drift to debug mid-rebuild. If that tradeoff stops making sense, this section is where the migration conversation starts.
-
-### Wayland-first, X.Org forcibly off
-
-`services.xserver.enable = lib.mkForce false` — not just unset, *forced* off, so a stray module can't silently re-enable it. Xwayland stays on for legacy apps. `forceFullCompositionPipeline` is deliberately left off; tear-free rendering is handled at the X server screen-section level instead.
-
-### KeePassXC over KWallet
-
-KWallet PAM integration is disabled in favor of KeePassXC as the `org.freedesktop.secrets` D-Bus provider (on supported hardware). One secret store, one database file, one thing to back up.
-
-### Python at `lib.lowPrio`
-
-The system Python environment is installed with `lib.lowPrio` so it never shadows project virtualenvs — nix-provided interpreters stay available without hijacking `python` resolution.
-
-### Build limits
-
-Builds are capped at 12 cores and 4 parallel jobs to prevent memory exhaustion on laptops — reproducibility is worth more than a faster, OOM-ing build.
+Please refer to [docs/README.md](docs/README.md) for full context, alternatives considered, and trade-offs on:
+- Channels over Flakes ([ADR 0001](docs/adr/0001-channels-over-flakes.md))
+- Wayland-First & X.Org Force-Off ([ADR 0002](docs/adr/0002-wayland-first-and-xorg-force-off.md))
+- KeePassXC over KWallet ([ADR 0003](docs/adr/0003-keepassxc-over-kwallet.md))
+- Python at `lib.lowPrio` ([ADR 0004](docs/adr/0004-python-low-priority-interpreter.md))
+- Build Core & Parallel Limits ([ADR 0005](docs/adr/0005-laptop-build-resource-limits.md))
 
 ---
 
