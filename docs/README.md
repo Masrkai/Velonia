@@ -1,6 +1,6 @@
 # Architectural Decision Records (ADRs)
 
-This directory contains the Architectural Decision Records (ADRs) for **Velonia**, our personal NixOS daily-driver configuration. 
+This directory contains the Architectural Decision Records (ADRs) for **Velonia**, our personal NixOS daily-driver configuration.
 
 When a design choice departs from upstream defaults or requires a deliberate trade-off, it is documented here with its context, alternatives considered, and consequences. This ensures that architectural intent remains clear across machines, git commits, and future updates.
 
