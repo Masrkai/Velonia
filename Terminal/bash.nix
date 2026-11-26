@@ -78,7 +78,6 @@ in {
     '';
 
     shellAliases = {
-      cl = "printf '\\033c'";
 
       sudo = "sudo ";
       code = "codium";
