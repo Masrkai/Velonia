@@ -160,11 +160,12 @@
 
     kernel.sysctl = {
       #! Swap related
-      "vm.swappiness" = 5; # Change this value as needed (0-100) 0 makes kernel avoid swap as much as possible
+      # zram is cheap RAM-speed swap, so swap eagerly; disk swap is slow, so avoid it
+      "vm.swappiness" = if config.zramSwap.enable then 150 else 5;
 
       #! Memory management
       "vm.dirty_ratio" = 10; # Full writeback at 10%
-      "vm.page-cluster" = 3; # Default page clustering (test with 0 if needed)
+      "vm.page-cluster" = if config.zramSwap.enable then 0 else 3; # 0 = no readahead (zram), 3 = default (disk)
       "vm.min_free_kbytes" = 65536; # Reserve 64MB of free memory (adjust as needed)
       "vm.dirty_background_ratio" = 5; # Background writeback at 5%
       "vm.compaction_proactiveness" = 0; # Default memory compaction (change to 1 if fragmentation issues arise)
