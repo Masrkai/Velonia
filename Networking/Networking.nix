@@ -15,6 +15,7 @@
     ./TimeSync.nix
     ./cloudflare-warp.nix
     ./Wireless_Regulation.nix
+    ./rtw89-sleep.nix
 
   ];
 
@@ -49,7 +50,6 @@
       logLevel = "INFO";
       ensureProfiles.environmentFiles = [ "/etc/nixos/Sec/network-manager.env" ];
 
-      wifi.powersave = false;
       ethernet.macAddress = "random";
       wifi.scanRandMacAddress = true;
 
