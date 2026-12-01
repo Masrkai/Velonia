@@ -3,12 +3,8 @@ cl() {
   [ -n "$TMUX" ] && tmux clear-history
 }
 
-#--Functions
-wh() {
-  sudo pkill dnsmasq
-  cd $HOME/Programs/airgeddon && sudo bash airgeddon.sh
-  cd
-}
+relto() { realpath --relative-to="$(dirname "$1")" "$2"; }
+
 scode() {
   sudo codium --no-sandbox --user-data-dir=/home/masrkai/.config/VSCodium
 }
