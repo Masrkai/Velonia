@@ -41,6 +41,7 @@ in {
 
     #-> Engineering
     kicad
+    orca-slicer
     #freecad
 
     #-> Phone
